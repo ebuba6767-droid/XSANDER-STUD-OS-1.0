@@ -1,0 +1,2 @@
+# XSANDER-STUD-OS-1.0
+XSANDER STUDİOS 1.0 Resmi Sitesi
