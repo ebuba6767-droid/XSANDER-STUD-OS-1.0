@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>XSANDER STUDIOS — Oyun Platformu</title>
+<style>
+:root{--bg:#090812;--panel:#141222;--panel2:#1b1730;--line:#30284a;--purple:#9b6cff;--text:#f5f1ff;--muted:#aaa1bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#251448 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0c0a16ed;border-bottom:1px solid var(--line);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-weight:950;letter-spacing:2px;font-size:21px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer}
+button.primary{background:linear-gradient(120deg,#7844db,#a45af0);border:0}
+main{max-width:1120px;margin:auto;padding:28px 18px 70px}
+.hero{padding:42px 30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#21143a,#11101d)}
+.hero h1{font-size:clamp(32px,6vw,56px)}
+.hero p,.muted{color:var(--muted);line-height:1.6}
+section{margin-top:34px}
+.sectionhead{display:flex;justify-content:space-between;gap:12px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px}
+.cover{height:118px;border-radius:13px;display:grid;place-items:center;font-size:46px;margin-bottom:14px;background:linear-gradient(135deg,#41236d,#16152b)}
+.c2{background:linear-gradient(135deg,#17445a,#15172c)}
+.c3{background:linear-gradient(135deg,#5b2c43,#21152d)}
+.card p{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;color:#d8c7ff;background:#352454;padding:6px 9px;border-radius:20px}
+.card button{margin-top:14px;width:100%}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+input,select,textarea{width:100%;padding:11px;background:#0d0b17;border:1px solid var(--line);border-radius:10px;color:white;font:inherit}
+textarea{min-height:150px;font-family:monospace}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap}
+.preview{background:#0b0a12;border:1px solid var(--line);border-radius:13px;padding:14px;min-height:160px}
+.preview iframe{width:100%;height:280px;background:white;border:0}
+.gamearea{min-height:240px;display:grid;place-items:center;text-align:center;background:#0c0a16;border:1px solid var(--line);border-radius:14px;padding:20px}
+.bigscore{font-size:42px;font-weight:900;color:#c5a6ff}
+.notice{border-left:3px solid var(--purple);padding:12px;background:#211a34;border-radius:8px;font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">XSANDER<span> STUDIOS</span></div>
+<nav>
+<span class="tag" id="walletDisplay">🪙 100 XS</span>
+<button data-go="membership">Üyelik</button>
+<button data-go="games">Oyunlar</button>
+<button data-go="create">Oyun Oluştur</button>
+<button data-go="community">Topluluk</button>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+<div class="tag">OYNA • ÜRET • PAYLAŞ</div>
+<h1>Hayalindeki oyunu<br><span style="color:#b994ff">burada oluştur.</span></h1>
+<p>XSANDER STUDIOS; oyunları keşfedebileceğin, kendi oyunlarını geliştirebileceğin bir oyun platformu.</p>
+<button class="primary" data-go="games">Oyunları keşfet</button>
+<button data-go="create">Oyun yapmaya başla</button>
+</div>
+
+<section id="games">
+<div class="sectionhead"><div><h2>Oyun Merkezi</h2><p class="muted">İlk oynanabilir mini oyunlarımız</p></div></div>
+<div class="grid">
+<article class="card">
+<div class="cover">⚡</div><h3>Refleks Ustası</h3>
+<p>Hedef yeşile dönünce hızlıca dokun!</p>
+<span class="tag">Refleks</span>
+<button class="primary" onclick="play('reflex')">Oyunu oyna</button>
+</article>
+<article class="card">
+<div class="cover c2">🧠</div><h3>Sayı Avı</h3>
+<p>Verilen sayıyı doğru kutudan bul.</p>
+<span class="tag">Bulmaca</span>
+<button class="primary" onclick="play('number')">Oyunu oyna</button>
+</article>
+<article class="card">
+<div class="cover c3">🚀</div><h3>Uzay Tıklayıcısı</h3>
+<p>Enerji topla ve rekorunu kır.</p>
+<span class="tag">Arcade</span>
+<button class="primary" onclick="play('space')">Oyunu oyna</button>
+</article>
+</div>
+</section>
+
+<section id="player" class="hidden">
+<div class="sectionhead"><h2 id="gameTitle">Oyun</h2><button onclick="closeGame()">Oyundan çık</button></div>
+<div class="gamearea" id="gameArea"></div>
+</section>
+
+<section id="create">
+<div class="sectionhead"><div><h2>Oyun Oluşturucu</h2><p class="muted">Kodla veya hazır araçlarla oyun geliştir.</p></div></div>
+<div class="two">
+<div class="panel">
+<h3>🎮 Kod yazmadan oluştur</h3>
+<div class="field"><label>Oyun adı</label><input id="noCodeName" placeholder="Oyunum"></div>
+<div class="field"><label>Oyun türü</label>
+<select id="noCodeType">
+<option value="click">Tıklama oyunu</option>
+<option value="quiz">Soru-cevap oyunu</option>
+<option value="collect">Puan toplama oyunu</option>
+</select></div>
+<button class="primary" onclick="makeNoCode()">Oyun taslağı oluştur</button>
+<div id="noCodeResult" class="notice hidden"></div>
+</div>
+<div class="panel">
+<h3>⌨️ Kod yazarak oluştur</h3>
+<p class="muted">HTML kodunu yaz ve önizle.</p>
+<textarea id="codeInput" spellcheck="false"><!doctype html>
+<html>
+<body style="font-family:Arial;text-align:center;background:#17132b;color:white;padding:25px">
+<h1>Benim Oyunum</h1>
+<p>İlk oyunum XSANDER'da!</p>
+<button onclick="document.getElementById('score').textContent++">Puan kazan</button>
+<h2 id="score">0</h2>
+</body>
+</html></textarea>
+<div class="toolrow">
+<button class="primary" onclick="runCode()">Önizlemeyi çalıştır</button>
+<button onclick="document.getElementById('codeInput').value=''">Temizle</button>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:14px">
+<h3>Önizleme</h3><div class="preview" id="codePreview">Kodunu çalıştırınca burada görünecek.</div>
+</div>
+</section>
+
+<section id="membership">
+<div class="sectionhead">
+<div><h2>XSANDER Üyeliği</h2><p class="muted">Üyelikle ekstra avantajlar kazan.</p></div>
+<span class="tag" id="memberStatus">ÜCRETSİZ ÜYE</span>
+</div>
+<div class="two">
+<div class="panel">
+<h3>✨ Üyelik avantajları</h3>
+<p class="muted">Üyeler Refleks Ustası'nda iki kat puan kazanır.</p>
+<div class="notice">Üyelik bedeli: <b>15 XS</b>. Gerçek para çekilmez.</div>
+<button class="primary" id="membershipButton" onclick="openMembership()">Üyelik al</button>
+</div>
+<div class="panel">
+<h3>🔐 Üyelik kodu</h3>
+<p class="muted">Kodun varsa ücretsiz üyelik alabilirsin.</p>
+<div class="field"><label>Üyelik kodu</label><input id="membershipCode" placeholder="Kodunu yaz"></div>
+<div class="toolrow">
+<button class="primary" onclick="redeemMembershipCode()">Kodu kullan</button>
+<button onclick="buyMembershipWithCoins()">Kodu bilmiyorum</button>
+</div>
+<p id="membershipMessage" class="muted"></p>
+</div>
+</div>
+</section>
+
+<section id="community">
+<div class="sectionhead"><h2>Topluluk ve Paylaşım</h2></div>
+<div class="panel">
+<h3>Projelerini sergile</h3>
+<p class="muted">Oyun taslakların bu cihazda saklanır. Herkese açık paylaşım için sunucu bağlantısı gerekir.</p>
+<div id="savedGames"></div>
+</div>
+</section>
+
+<section id="team">
+<div class="sectionhead"><h2>Yapımcılar</h2></div>
+<div class="grid">
+<div class="card"><div class="cover">👨‍💻</div><h3>Ege</h3><p>Kurucu • Oyun geliştirici</p></div>
+<div class="card"><div class="cover c2">🎮</div><h3>Emir</h3><p>Kurucu • Oyun geliştirici</p></div>
+<div class="card"><div class="cover c3">🚀</div><h3>Mete</h3><p>Yapımcı • XSANDER ekibi</p></div>
+</div>
+</section>
+
+<div class="notice">
+<b>XSANDER 1.2:</b> Bu sürüm tarayıcıda çalışan bir prototiptir. Bakiye, üyelik ve taslaklar bu cihazda saklanır. Gerçek çevrimiçi oyun ve ortak hesap sistemi için sunucu gerekir.
+</div>
+</main>
+
+<footer>© 2026 XSANDER STUDIOS · Küçük başla, büyük şeyler üret.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const MEMBER_CODE="5656";
+
+function getWallet(){return Number(localStorage.getItem('xsanderBalance')??100);}
+function setWallet(value){localStorage.setItem('xsanderBalance',String(value));renderWallet();}
+function isMember(){return localStorage.getItem('xsanderMember')==='yes';}
+
+function renderWallet(){
+$('walletDisplay').textContent=`🪙 ${getWallet()} XS`;
+$('memberStatus').textContent=isMember()?'⭐ XSANDER ÜYESİ':'ÜCRETSİZ ÜYE';
+$('membershipButton').textContent=isMember()?'Üyeliğin aktif':'Üyelik al';
+$('membershipButton').disabled=isMember();
+}
+
+function openMembership(){
+$('membership').scrollIntoView({behavior:'smooth'});
+$('membershipCode').focus();
+}
+
+function activateMembership(message){
+localStorage.setItem('xsanderMember','yes');
+$('membershipMessage').textContent=message;
+renderWallet();
+}
+
+function redeemMembershipCode(){
+if(isMember())return;
+if($('membershipCode').value.trim()===MEMBER_CODE){
+activateMembership('Kod doğru! Üyeliğin ücretsiz etkinleştirildi.');
+}else{
+$('membershipMessage').textContent='Kod hatalı. Tekrar dene veya kodu bilmiyorum seçeneğini kullan.';
+}
+}
+
+function buyMembershipWithCoins(){
+if(isMember())return;
+let balance=getWallet();
+if(balance<15){
+$('membershipMessage').textContent='Bakiyen yetersiz. 15 XS gerekiyor.';
+return;
+}
+setWallet(balance-15);
+activateMembership('15 XS bakiyenden düşüldü. Üyeliğin aktif!');
+}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});
+}));
+
+let reflexTimer,reflexStart,reflexScore=0,reflexCount=0;
+
+function play(type){
+$('player').classList.remove('hidden');
+$('player').scrollIntoView({behavior:'smooth'});
+clearTimeout(reflexTimer);
+
+if(type==='reflex'){
+$('gameTitle').textContent='Refleks Ustası';
+reflexScore=0;reflexCount=0;reflexRound();
+}
+if(type==='number'){
+$('gameTitle').textContent='Sayı Avı';numberRound();
+}
+if(type==='space'){
+$('gameTitle').textContent='Uzay Tıklayıcısı';
+window.spaceScore=0;
+$('gameArea').innerHTML=`
+<div>
+<div style="font-size:55px">🚀</div>
+<div class="bigscore" id="spaceScore">0</div>
+<p>Enerji toplamak için butona bas!</p>
+<button class="primary" onclick="document.getElementById('spaceScore').textContent=++window.spaceScore">⚡ Enerji topla</button>
+</div>`;
+}
+}
+
+function closeGame(){
+clearTimeout(reflexTimer);
+$('player').classList.add('hidden');
+$('games').scrollIntoView({behavior:'smooth'});
+}
+
+function reflexRound(){
+if(reflexCount>=5){
+let average=Math.round(reflexScore/(isMember()?2:1)/5);
+$('gameArea').innerHTML=`
+<div><h2>Tur tamamlandı!</h2>
+<div class="bigscore">${average} ms</div>
+<p>Ortalama tepki süren.</p>
+<button class="primary" onclick="play('reflex')">Yeniden oyna</button></div>`;
+return;
+}
+$('gameArea').innerHTML=`
+<div><p>Deneme ${reflexCount+1}/5</p>
+<h3>Hazır ol...</h3>
+<p class="muted">Hedef yeşile dönünce dokun.</p>
+<button id="reflexTarget" disabled>Bekle...</button></div>`;
+let delay=900+Math.random()*2200;
+reflexTimer=setTimeout(()=>{
+let t=$('reflexTarget');if(!t)return;
+t.disabled=false;t.textContent='ŞİMDİ DOKUN!';
+t.style.background='#167c52';
+reflexStart=performance.now();
+t.onclick=()=>{
+let ms=Math.round(performance.now()-reflexStart);
+reflexScore+=ms;reflexCount++;reflexRound();
+};
+},delay);
+}
+
+function numberRound(){
+let answer=Math.floor(Math.random()*5)+1;
+$('gameArea').innerHTML=`
+<div><h3>${answer} sayısını bul!</h3>
+<p class="muted">Doğru kutuyu seç.</p>
+<div class="toolrow" style="justify-content:center">
+${[1,2,3,4,5].map(n=>`<button onclick="numberPick(${n},${answer})">${n}</button>`).join('')}
+</div><p id="numberMsg"></p></div>`;
+}
+
+function numberPick(n,a){
+if(n===a){
+$('numberMsg').textContent='Doğru bildin! Harika!';
+$('numberMsg').innerHTML+=' <button onclick="numberRound()">Yeni tur</button>';
+}else{
+$('numberMsg').textContent='Tekrar dene!';
+}
+}
+
+function makeNoCode(){
+let name=$('noCodeName').value.trim()||'İsimsiz Oyun';
+let type=$('noCodeType').value;
+let desc={click:'Tıklayarak puan kazanma oyunu',quiz:'Soru-cevap oyunu',collect:'Puan toplama oyunu'}[type];
+saveGame(name,desc);
+$('noCodeResult').textContent=`${name} taslağın oluşturuldu.`;
+$('noCodeResult').classList.remove('hidden');
+}
+
+function saveGame(name,desc){
+let arr=JSON.parse(localStorage.getItem('xsanderGames')||'[]');
+arr.unshift({name,desc,date:new Date().toLocaleDateString('tr-TR')});
+localStorage.setItem('xsanderGames',JSON.stringify(arr));
+renderSaved();
+}
+
+function renderSaved(){
+let arr=JSON.parse(localStorage.getItem('xsanderGames')||'[]');
+$('savedGames').innerHTML=arr.length?
+arr.map(g=>`<div style="padding:10px 0;border-bottom:1px solid #30284a"><b>${escapeHtml(g.name)}</b><div class="muted">${escapeHtml(g.desc)} · ${g.date} · Bu cihazda</div></div>`).join(''):
+'<p class="muted">Henüz oyun taslağı yok.</p>';
+}
+
+function escapeHtml(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function runCode(){
+let code=$('codeInput').value;
+$('codePreview').innerHTML='';
+let frame=document.createElement('iframe');
+frame.setAttribute('sandbox','allow-scripts');
+$('codePreview').appendChild(frame);
+frame.srcdoc=code;
+}
+
+renderSaved();
+renderWallet();
+</script>
+</body>
+                                                   </html>
+
+            
